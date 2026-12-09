@@ -37,6 +37,14 @@ npm run build
 npm run preview
 ```
 
+안드로이드 APK 빌드 (Capacitor, JDK 21 + Android SDK 필요):
+
+```bash
+npm run apk
+# 결과물: android/app/build/outputs/apk/debug/app-debug.apk
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+```
+
 ---
 
 ## 🛠️ 제공 기능
@@ -61,6 +69,13 @@ npm run preview
 - **스마트폰 흔들기 감지**: `DeviceMotionEvent` 가속도 센서 연동 (iOS 권한 요청 지원)
 - 굴리기 3D 회전 애니메이션, 결과값 도출 및 최근 기록 히스토리
 
+### 5. 진동 플레이 (Vibration Player, 안드로이드 전용)
+- **프리셋 선택 + 단계 편집**: 지속/심장박동/파도/톡톡/SOS 프리셋을 고르고 단계별 진동·쉼 시간(ms)을 수정하거나 추가
+- **세기 조절 (10~200%)**: Vibration API에는 세기 옵션이 없어 짧은 켜짐/꺼짐 펄스로 체감 세기를 흉내 냄. 200%는 기기 최대(항상 켜짐), 기본값 100%는 그 절반으로, 폰마다 다른 모터 세기에 맞춰 위아래로 조절 가능
+- 재생을 누르면 정지할 때까지 패턴을 반복하며, 재생 중에는 화면 꺼짐 방지(`Wake Lock API`)
+- iOS(Safari/Chrome)는 Vibration API를 지원하지 않음
+- **안드로이드 APK**: Android WebView는 `navigator.vibrate`를 무시하므로 네이티브 플러그인(`PatternVibratorPlugin.java`)으로 진동을 재생. 진폭 제어를 지원하는 기기는 실제 모터 세기(200% = 255)로 조절
+
 ---
 
 ## 📁 프로젝트 구조
@@ -81,5 +96,6 @@ TabletopAccessories/
         ├── DualDialView.jsx / .css             # 이중 다이얼 뷰
         ├── MultiTouchPicker.jsx / .css         # 멀티터치 순서 뽑기 뷰
         ├── DiceRoller.jsx / .css               # 주사위 제어 & 설정 뷰
-        └── Dice3DCanvas.jsx / .css             # Three.js 기반 3D 주사위 캔버스
+        ├── Dice3DCanvas.jsx / .css             # Three.js 기반 3D 주사위 캔버스
+        └── VibrationPlayer.jsx / .css          # 진동 패턴 반복 재생 뷰
 ```

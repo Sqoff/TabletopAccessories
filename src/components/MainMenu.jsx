@@ -52,6 +52,23 @@ const FEATURES = [
     badge: '센서 / 물리',
     color: '#8b5cf6',
   },
+  {
+    id: 'vibration',
+    title: '진동 플레이',
+    subtitle: 'Vibration Player',
+    description: '진동 패턴과 세기를 설정하고 정지할 때까지 반복 재생 (안드로이드 전용)',
+    icon: (
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="8" y="3" width="8" height="18" rx="2" />
+        <path d="M4 8v8" />
+        <path d="M20 8v8" />
+        <path d="M1 10v4" />
+        <path d="M23 10v4" />
+      </svg>
+    ),
+    badge: '안드로이드',
+    color: '#f59e0b',
+  },
 ]
 
 export default function MainMenu({ onSelectFeature }) {
